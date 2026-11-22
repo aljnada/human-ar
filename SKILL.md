@@ -55,6 +55,7 @@ Test: would a shop owner say this word to a customer face to face? If not, use t
 - Every sentence opens with و or كما. Vary the openings.
 - A closing line that repeats the opening in nicer words. Cut it.
 - A wise saying at the end that sounds deep and says nothing. Cut it.
+- A list with the bullets removed is still a list. Five lines that all start the same way (في التسويق، في القرارات، ...) read as a machine. Join the items into two or three normal sentences, the way a person would tell them, and keep every item.
 
 ## E. Punctuation and layout
 
@@ -69,6 +70,7 @@ Test: would a shop owner say this word to a customer face to face? If not, use t
 ## F. Register slips
 
 - In dialect, the small parts must be dialect too: suffixes and connectors (معها / معو, not معه; اللي, not الذي; هلأ, not الآن). Reread each dialect line for one فصحى form that slipped in.
+- Levantine is not one dialect. Use the user's country if you know it (Jordan and Palestine say بنوصل and إحنا, Syria and Lebanon say منوصل and نحنا). If you do not know it, follow the forms already in the user's text. Never mix the two in one text.
 - One text, one register. Not بدّي in line one and أريد in line three, not عايز and بدّي together.
 - In dialect, cut فصحى-only words (بينما، لذلك فإن، إذ إن، حيث إن). Say them the way the dialect says them (وهو، عشان هيك / علشان كده).
 - In فصحى, keep it simple and spoken. Short sentences, common words, no news-bulletin voice.
