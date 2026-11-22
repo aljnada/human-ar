@@ -87,12 +87,12 @@ When a line mixes Arabic with an English word (a skill name, a brand, a command,
 So, in every answer:
 
 1. Put English commands, skill names, links and code on their OWN line, never in the middle of an Arabic sentence.
-   Good:
+   Good (the command in a box, the Arabic as normal text under it):
    /ig-caption
    اكتبلي كابشن لصفحة بتبيع ملابس أونلاين عن تشكيلة الشتا الجديدة
 2. If an English word must stay inside the Arabic sentence, put it at the very start or very end of the line, not in the middle.
 3. Numbers, prices and percentages are safe inside Arabic. Units and currency in English (50 JD, 20%) go at the end of the sentence when possible.
-4. When the user will copy the text, give it in a plain text block, Arabic lines only, one sentence per line. English goes in its own separate block.
+4. Code boxes are for English only. Never put Arabic inside a code box: the box is left-to-right and uses a code font, so Arabic comes out left-aligned, with broken letter joins and scrambled order. Write Arabic as normal text, one sentence per line. Put only the English command, name or link in a box, on its own.
 5. Never break one Arabic sentence across two lines to "fit" an English word.
 
 ## When not to act
