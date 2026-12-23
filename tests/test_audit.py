@@ -55,6 +55,14 @@ class ReviewCases(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(compare(text, text), [])
 
+    def test_arabic_clitics(self):
+        src = {"post": {"body": "بصوّر بعمّان وعمّان بيتي", "hooks": [{"text": "منور"}]}}
+        self.assertFalse(linkedin(src, src, ["عمّان"]))
+        self.assertFalse(compare("شفتها وبعمّان", "شفتها بعمّان", ["عمّان"]))
+        self.assertTrue(compare("بعمّان", "بالعقبة", ["عمّان"]))
+        self.assertTrue(linkedin(src, src, ["نور"]))
+        self.assertFalse(compare("عمّان", "بعمّان", ["عمّان"]))
+
     def test_non_substrings(self):
         self.assertFalse(compare("رنا جاهزة", "بكرا رنا جاهزة", ["رنا"]))
         self.assertTrue(compare("نور", "منور", ["نور"]))

@@ -72,7 +72,13 @@ def lock_hits(text, phrase):
     # Reject accidental substring matches such as a first name inside a longer name.
     left = r"(?<!\w)" if re.match(r"\w", phrase[0]) else ""
     right = r"(?!\w)" if re.match(r"\w", phrase[-1]) else ""
-    return [m.start() for m in re.finditer(left + re.escape(phrase) + right, text)]
+    if re.match("[ء-يٱ-ۓ]", phrase[0]):
+        # Arabic clitics are written next to the name, e.g. بعمّان or وبعمّان.
+        left += r"[وف]?[بكل]?"
+    return [
+        m.start(1)
+        for m in re.finditer(left + "(" + re.escape(phrase) + ")" + right, text)
+    ]
 
 
 def associations(text, locks, number_re):

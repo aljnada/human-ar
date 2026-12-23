@@ -242,7 +242,11 @@ def linkedin(before, after, locks=()):
                 visit(one, two, parts + (i,))
         elif isinstance(a, str) and EDITABLE.fullmatch(path):
             pairs.append((path, a, b))
-            issues.extend(compare(a, b, [x for x in locks if x in a or x in b], path))
+            issues.extend(
+                compare(
+                    a, b, [x for x in locks if lock_hits(a, x) or lock_hits(b, x)], path
+                )
+            )
         elif a != b:
             diff("protected")
 
@@ -250,7 +254,7 @@ def linkedin(before, after, locks=()):
     if not pairs and not issues:
         raise ValueError("no supported draft text fields")
     for phrase in locks:
-        if not any(phrase in a for _, a, _ in pairs):
+        if not any(lock_hits(a, phrase) for _, a, _ in pairs):
             issues.append(dict(path="$", kind="unknown_lock", token=phrase))
     if not issues and not any(a.strip() for _, a, _ in pairs):
         raise ValueError("empty source draft")
