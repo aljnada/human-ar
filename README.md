@@ -38,8 +38,8 @@
 
 [تعليمات التحرير](SKILL.md) ومعها [صوت الكاتب](references/voice.md) و[النبرة والشكل](references/editing.md) و[تدقيق المعنى](references/meaning.md). النموذج بيكتب النص. في أداتين اختياريتين بلغة بايثون ٣٫٩ أو أحدث، بيشتغلوا محلياً بدون مكتبات إضافية أو اتصال بالإنترنت.
 
-- [مقارنة المسودتين](references/check.md) بتنبهك إذا تغيّرت أرقام، وحدات معروفة، روابط، عبارات طلبت حمايتها أو حقول في ملف لينكدإن. التنبيه طلب مراجعة. وممكن بعض التغييرات تمرّ بدون تنبيه.
-- [وصف عيّنات الكاتب](references/voice.md) بيفحص طول الجمل التقريبي والأسئلة وكلمات متكررة من قائمة محدودة. ما بيعطي نسبة تطابق ولا بخمّن هوية الكاتب.
+- [مقارنة المسودتين](references/check.md) بتنبهك إذا تغيّرت أرقام، وحدات معروفة، روابط، عبارات طلبت حمايتها أو حقول في ملف لينكدإن. ممكن تحمي أسماء معيّنة وتراجع الرقم القريب من كل اسم. التنبيه طلب مراجعة. وممكن بعض التغييرات تمرّ بدون تنبيه.
+- [وصف عيّنات الكاتب](references/voice.md) بيفحص طول الجمل التقريبي والأسئلة وكلمات متكررة من قائمة محدودة. لو أعطيته المسودة الأصلية والمنقّحة مع العيّنات، بنبّهك لأرقام أو روابط أو مقاطع من خمس كلمات انتقلت من العيّنات وما كانت بالمسودة. ما بيعطي نسبة تطابق ولا بخمّن هوية الكاتب.
 
 ما في داعي تستخدم بايثون عشان تنقّح نص. إذا بتستعمل مساعد سحابي، النص اللي بتلصقه بيوصل لهذا المساعد. احذف أي بيانات خاصة قبل مشاركة عيّناتك. ما في ضمانات بخصوص أدوات كشف النصوص المولّدة.
 
@@ -73,7 +73,7 @@ Run from the repository root. Only the standard library is required.
 
     python3 -B -m unittest discover -s tests -v
     python3 -B scripts/check.py before.txt after.txt --json
-    python3 -B scripts/voice.py first.txt second.txt --draft post.txt
+    python3 -B scripts/voice.py first.txt second.txt --source before.txt --draft after.txt
 
 The tests cover the local helpers. Review writing separately with the [sample prompts](tests/scenarios.md). A clean report cannot establish factual accuracy or dialect quality.
 

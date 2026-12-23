@@ -4,7 +4,9 @@
 import argparse
 from collections import Counter
 import json
+from decimal import Decimal
 from pathlib import Path
+from context_ar import associations, fact_hints, lock_hits, scope_changed
 import re
 import sys
 import unicodedata
@@ -12,7 +14,7 @@ import unicodedata
 # Extract protected spans before scanning digits. An ID inside a URL belongs to the URL.
 PROTECTED = re.compile(
     r"(?P<url>(?:https?://|www\.)[^\s<>\"«»،؛؟]+)"
-    r"|(?P<email>[\w.!#$%&'*+/=?^`{|}~-]+@[\w-]+(?:\.[\w-]+)+)"
+    r"|(?P<email>(?<![\w.!#$%&\x27*+/=?^`{|}~-])[\w.!#$%&'*+/=?^`{|}~-]+@[\w-]+(?:\.[\w-]+)+)"
     r"|(?P<placeholder>\{\{[^{}\n]+\}\}|\$\{[^{}\n]+\})"
     r"|(?P<code>`[^`\n]+`)"
     r"|(?P<tag>[#@][\w\u064b-\u065f]+(?:\.[\w\u064b-\u065f]+)*)"
@@ -102,6 +104,9 @@ UNIT = re.compile(
 )
 SIGNALS = {
     "negation": r"لا|لم|لن|ليس|ليست|مش|مو|ما|بدون|بلا|غير|ولا|مفيش|مافيش|ما\w+ش",
+    "limited": r"لأول|للأول|للجدد|حصريا|للمرة الأولى|لأول مرة|لمرة واحدة",
+    "universal": r"لكل|للجميع|دون استثناء|جميع|لجميع|لكافة|بلا استثناء|لكلّ",
+    "dialect_negative": r"(?:اشتريت|دفعت|وصلت|حصلت|جربت|طلبت|عرفت|شفت|عملت|فهمت|لقيت|قدرت|رحت|بعت|قلت|كتبت|سمعت|أخدت|اخدت|اتأكدت)ش",
     "uncertainty": r"قد|ربما|ممكن|محتمل|يحتمل|تقريبا|غالبا|يمكن|بتوقع|أعتقد|أتوقع|تقديري",
     "minimum": r"يبدأ من|تبدأ من|بيبدأ من|بيبتدي من|ببدأ من|بتبدأ من|ببلش من|بتبلش من|ابتداء من|على الأقل|عالأقل|كحد أدنى",
     "maximum": r"حتى(?=\s*\d)|بحد أقصى|كحد أقصى|على الأكثر|لغاية|بحدود",
@@ -112,7 +117,7 @@ SIGNALS = {
     "condition": r"إذا|بشرط|ما لم|إلا إذا|فقط|حصرا|باستثناء|إلا",
     "before": r"قبل|قبلها",
 }
-DIRECTION = re.compile("[\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]")
+DIRECTION = re.compile("[\u061c\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]")
 NAME = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z][A-Za-z0-9]*(?:[._-][A-Za-z0-9]+)*")
 
 
@@ -122,6 +127,11 @@ def clean(s):
         for c in unicodedata.normalize("NFC", s.lower())
         if unicodedata.category(c) != "Mn" and c != "ـ"
     )
+
+
+def signal_text(text):
+    # In temporal conjunctions such as قبل ما the particle does not negate.
+    return re.sub(r"(?<!\w)([وف]?(?:قبل|بعد))\s+ما(?=\s)", r"\1", clean(text))
 
 
 def inventory(text):
@@ -146,15 +156,19 @@ def inventory(text):
     for k, pattern in [("quote", QUOTED), ("latin", NAME), ("direction", DIRECTION)]:
         for item in pattern.findall(text if k != "latin" else plain):
             bag[k, ascii(item) if k == "direction" else item] += 1
+    bag.update(fact_hints(text, PROTECTED, clean))
+    plain = signal_text(plain)
     for k, pattern in SIGNALS.items():
         # A hint only. Arabic clitics and context need a human reading.
-        n = len(re.findall(r"(?<!\w)[وف]?(?:" + pattern + r")(?!\w)", clean(plain)))
+        n = len(re.findall(r"(?<!\w)[وف]?(?:" + pattern + r")(?!\w)", plain))
         if n:
             bag["signal", k] = n
     return bag
 
 
 def compare(before, after, locks=(), path="$"):
+    if any(not phrase.strip() for phrase in locks):
+        raise ValueError("empty lock")
     left, right = inventory(before), inventory(after)
     changes = []
 
@@ -168,13 +182,21 @@ def compare(before, after, locks=(), path="$"):
     def numbers(s):
         return [m.group() for m in PROTECTED.finditer(s) if m.lastgroup == "number"]
 
+    if scope_changed(
+        signal_text(PROTECTED.sub(" ", before)), signal_text(PROTECTED.sub(" ", after))
+    ):
+        changes.append(dict(path=path, kind="polarity"))
+    binds = [associations(t, locks, PROTECTED) for t in (before, after)]
+    for key in sorted(set(binds[0]) | set(binds[1])):
+        if binds[0][key] != binds[1][key]:
+            note("association", key, binds[0][key], binds[1][key])
     x, y = numbers(before), numbers(after)
     if x != y and Counter(x) == Counter(y):
         note("order", "numbers", x, y)
     if before.strip() and not after.strip():
         note("empty", "text", 1, 0)
     for phrase in locks:
-        a, b = before.count(phrase), after.count(phrase)
+        a, b = len(lock_hits(before, phrase)), len(lock_hits(after, phrase))
         if a != b or not a:
             note("lock", phrase, a, b)
     return changes
@@ -255,6 +277,13 @@ def invalid(_):
 
 LABELS = {
     "negation": "النفي",
+    "detail": "وصف الرقم أو توقيته",
+    "polarity": "تغيّر موضع النفي المحتمل",
+    "association": "ربط الاسم بالرقم",
+    "limited": "تقييد العرض",
+    "universal": "تعميم العرض",
+    "dialect_negative": "نفي محكي",
+    "context": "سياق الرقم",
     "uncertainty": "الاحتمال",
     "minimum": "الحد الأدنى",
     "maximum": "الحد الأعلى",
@@ -304,7 +333,12 @@ def main():
             raise ValueError("empty source")
         if opt.linkedin:
             docs = [
-                json.loads(s, object_pairs_hook=unique, parse_constant=invalid)
+                json.loads(
+                    s,
+                    object_pairs_hook=unique,
+                    parse_constant=invalid,
+                    parse_float=Decimal,
+                )
                 for s in (a, b)
             ]
             issues = linkedin(*docs, locks=opt.lock)

@@ -1,0 +1,293 @@
+[
+  {
+    "name": "names tied to amounts",
+    "src": "دفعت سمر ٢٥ دينار. دفع عادل ٣٠ دينار.",
+    "out": "دفعت سمر ٣٠ دينار. دفع عادل ٢٥ دينار.",
+    "locks": [
+      "سمر",
+      "عادل"
+    ],
+    "expected": true
+  },
+  {
+    "name": "owners switched, numbers stay",
+    "src": "سمر ٢٥ دينار، عادل ٣٠ دينار",
+    "out": "عادل ٢٥ دينار، سمر ٣٠ دينار",
+    "locks": [
+      "سمر",
+      "عادل"
+    ],
+    "expected": true
+  },
+  {
+    "name": "negation moved",
+    "src": "لم أغيّر السعر. غيّرت الصورة.",
+    "out": "غيّرت السعر. لم أغيّر الصورة.",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "negation metric",
+    "src": "الاشتراك مجاني والشحن مش مجاني",
+    "out": "الاشتراك مش مجاني والشحن مجاني",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "negation cliff",
+    "src": "لسّه ما دفعش",
+    "out": "لسه دفع",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "minimum",
+    "src": "السعر ببلش من ٢٥ دينار",
+    "out": "السعر ٢٥ دينار",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "unit prefix",
+    "src": "المبيعات ٤٠، الاستفسارات ٣٠",
+    "out": "الاستفسارات ٤٠، المبيعات ٣٠",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "day swap",
+    "src": "الأحد ٨ طلبات، الاثنين ٣ طلبات",
+    "out": "الاثنين ٨ طلبات، الأحد ٣ طلبات",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "context protected",
+    "src": "منصة نور جابت ٥ تعليقات. منصة ريحان جابت ٨ تعليقات.",
+    "out": "منصة ريحان جابت ٥ تعليقات. منصة نور جابت ٨ تعليقات.",
+    "locks": [
+      "نور",
+      "ريحان"
+    ],
+    "expected": true
+  },
+  {
+    "name": "quantity scale",
+    "src": "طلبت ١٠ آلاف قطعة",
+    "out": "طلبت ١٠ قطع",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "currency",
+    "src": "سعرها ١٠٠ ريال سعودي",
+    "out": "سعرها ١٠٠ ريال قطري",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "negation compared",
+    "src": "مش متأكد إذا وصل",
+    "out": "متأكد إذا وصل",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "negation Egyptian",
+    "src": "اشتريتش حاجة",
+    "out": "اشتريت حاجة",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "identity name",
+    "src": "رنا اتصلت",
+    "out": "رناز اتصلت",
+    "locks": [
+      "رنا"
+    ],
+    "expected": true
+  },
+  {
+    "name": "masked currency",
+    "src": "١٩ د.أ",
+    "out": "١٩ د.ك",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "limit",
+    "src": "السقف ٣٠٪",
+    "out": "السقف ٣٠",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "time qualifier",
+    "src": "الساعة ٨ صباحاً",
+    "out": "الساعة ٨ مساءً",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "factual scope",
+    "src": "الاختبار عملياً على عيّنة من ٣ أشخاص",
+    "out": "الاختبار عملياً على عيّنة من ٤ أشخاص",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "guarantee",
+    "src": "التسجيل متاح",
+    "out": "التسجيل مضمون",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "deleted qualifier",
+    "src": "الهدية مجانية لأول أسبوع فقط",
+    "out": "الهدية مجانية",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "word guarantee",
+    "src": "التوصيل مجاناً لأول طلب",
+    "out": "التوصيل مجاناً لكل طلب",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "speaker quote",
+    "src": "قالت «شكرًا»",
+    "out": "قالت «شكراً»",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "question punctuation",
+    "src": "بتقدر تجرّب؟",
+    "out": "بتقدر تجرّب?",
+    "locks": [],
+    "expected": false
+  },
+  {
+    "name": "negation preserved",
+    "src": "لم أشترِ شيئاً",
+    "out": "ما اشتريت إشي",
+    "locks": [],
+    "expected": false
+  },
+  {
+    "name": "format",
+    "src": "شفت الصور؟\nشو رأيك؟",
+    "out": "شفت الصور؟ شو رأيك؟",
+    "locks": [],
+    "expected": false
+  },
+  {
+    "name": "stopword",
+    "src": "مشيت ماراثون",
+    "out": "مشيت مسافة",
+    "locks": [],
+    "expected": false
+  },
+  {
+    "name": "url",
+    "src": "شوف https://example.org/a?b=x&c=1",
+    "out": "شوف https://example.org/a?b=x&c=2",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "currency price trailing",
+    "src": "٢٥ ديناراً",
+    "out": "٢٥ دينار",
+    "locks": [],
+    "expected": false
+  },
+  {
+    "name": "different spelling same quote",
+    "src": "قال «أهلاً»",
+    "out": "حكى «أهلاً»",
+    "locks": [],
+    "expected": false
+  },
+  {
+    "name": "caution",
+    "src": "يمكن تنجح",
+    "out": "ممكن تزبط",
+    "locks": [],
+    "expected": false
+  },
+  {
+    "name": "natural negation",
+    "src": "بدون ما أشتري",
+    "out": "من غير ما أشتري",
+    "locks": [],
+    "expected": false
+  },
+  {
+    "name": "anti-false",
+    "src": "ما شاء الله",
+    "out": "ما شاء الله",
+    "locks": [],
+    "expected": false
+  },
+  {
+    "name": "phrase linker",
+    "src": "قبل ما تغيّر",
+    "out": "قبل تغيير",
+    "locks": [],
+    "expected": false
+  },
+  {
+    "name": "percent bound",
+    "src": "حتى ٥٠٪",
+    "out": "٥٠٪",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "new controls",
+    "src": "جملة عربية",
+    "out": "جملة\u061c عربية",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "placeholder",
+    "src": "{{الاسم}}",
+    "out": "{{العميل}}",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "handle",
+    "src": "تابع @demo.team",
+    "out": "تابع @demo.team2",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "emoji same",
+    "src": "شكراً 👨‍👩‍👧",
+    "out": "شكراً 👨‍👩‍👧",
+    "locks": [],
+    "expected": false
+  },
+  {
+    "name": "rate prefix",
+    "src": "٨٪ للبوست و٣٪ للكاروسيل",
+    "out": "٨٪ للكاروسيل و٣٪ للبوست",
+    "locks": [],
+    "expected": true
+  },
+  {
+    "name": "negation fact",
+    "src": "الضمان لا يشمل الشاشة",
+    "out": "الضمان يشمل الشاشة",
+    "locks": [],
+    "expected": true
+  }
+]
