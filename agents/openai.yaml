@@ -1,0 +1,4 @@
+interface:
+  display_name: "عربي زيّك | Arabic Humanizer"
+  short_description: "حرّر العربي بصوت الكاتب وراجع الأرقام والوعود"
+  default_prompt: "استخدم $human-ar لتنقيح النص بلهجتي مع الحفاظ على الحقائق والأرقام."

@@ -1,36 +1,80 @@
-# human-ar
+# عربي زيّك | Arabic Humanizer
 
-A Claude skill that rewrites Arabic text so it reads like a person wrote it, not an AI.
+مهارة من حمادة بتساعدك تنقّح مسودّتك بالعربي، وتحافظ على لهجتك وعلى اللي صار فعلاً. بتشتغل لحالها، وبتقدر تستخدمها بعد ما تجهّز مسودّات لينكدإن. ما بتحتاج تربط حسابك أو تسلّم كلمة سرّك.
 
-مهارة لـ Claude بتعيد كتابة النص العربي ليبين إنه إنسان كتبه.
+## جرّبها من أول رسالة
 
-## What it does
+بعد ما تضيف المهارة، اكتب اسمها بسطر وطلبك بالسطر اللي بعده.
 
-- Removes the Arabic AI habits: English sentences dressed in Arabic, ready-made openers and closers, inflated words, everything in threes, English punctuation, emoji walls.
-- Keeps one register from the first word to the last: simple فصحى, Levantine, Egyptian or Gulf.
-- Keeps every fact, number, name and link.
-- Fixes Arabic mixed with English: commands, names and links go on their own line, so the text does not look scrambled when you copy it.
+    /human-ar
 
-It does not promise to pass AI detectors. The goal is text a reader believes.
+نقّح هالبوست بالأردني. هاي عيّنتين من كتابتي عشان تاخد طريقة الحكي بس. بعدهم حطّيت المسودة والحقائق. نبّهني إذا في وعد أكبر من اللي صار.
 
-## Install
+بتقدر تستبدل الأمثلة التالية بحكيك. إذا بدّك تنقيح عادي، المسودة لحالها بتكفي.
 
-```bash
-npx skills add aljnada/human-ar
-```
+| المادة | مثال افتراضي |
+|---|---|
+| عيّنة من أسلوبي | بتعرف شو أخّرني؟ استنّيت القطعة أسبوع. |
+| عيّنة ثانية | بتشتغل من البيت؟ جرّب قرّب الطاولة عالشباك. |
+| مسوّدتي | في عالمنا اليوم، قمت بتجربة شاشتين. اعتقدت أن الشاشة الثانية ستُسرّع عملي، لكنني لم أقس الوقت. هل تفضّلون العمل على شاشة واحدة أم شاشتين؟ |
 
-Or in the Claude app: download this page as a ZIP, then Settings → Capabilities → Skills → Upload.
+من تجربة على هالمثال
 
-## Use
+> جرّبت أشتغل على شاشتين. كنت مفكّر إن الشاشة الثانية رح تساعدني أخلص شغلي أسرع، بس ما حسبت الوقت.
+>
+> إنت بتفضّل تشتغل على شاشة وحدة ولا شاشتين؟
 
-```
-/human-ar
-```
+ما دخلت القطعة أو الطاولة بالقصة، وما ادّعى الكاتب إنه وفّر وقت.
 
-Then paste your text on the next line.
+## شو بتقدر تطلب؟
 
-## Credit
+- **اكتب زيّي**. أعطها عينتين من كتابتك، وحدّد الجمهور. اطلب بطاقة أسلوب إذا بدّك ترجع تستخدمها بمحادثة ثانية.
+- **دقّق الوعد**. أعطها الجملة والدليل. إذا عندك ١٢ استفساراً وبعدها ٢٤، ما بتقدر تقول إن مبيعاتك تضاعفت. المهارة بتقارن كلامك باللي زوّدتها فيه. ما بتتحقق من العالم الخارجي.
+- **راجع لهجتي**. حدّد لهجتك أو خلّيها تمشي على المسودة. ممكن تطلب فصحى بسيطة أو لهجة بلدك. راجع النتيجة خصوصاً إذا نصك بيمزج لهجات.
+- **نقّح بوست لينكدإن**. حدّد المسودة أو الصق النص. بتقدر تفصل الهوكات عن البوست والكابشن عن السلايدات. [طريقة الاستخدام مع لينكدإن](references/linkedin.md).
+- **فرجيني الفرق**. اطلب قبل وبعد والسبب. لو النص طبيعي من البداية، ممكن يضل زي ما هو.
 
-Idea from the English skill [blader/humanizer](https://github.com/blader/humanizer). The Arabic list and the copy rules are new.
+## إيش داخل الملف؟
 
-By Hamada.5am
+[تعليمات التحرير](SKILL.md) ومعها [صوت الكاتب](references/voice.md) و[النبرة والشكل](references/editing.md) و[تدقيق المعنى](references/meaning.md). النموذج بيكتب النص. في أداتين اختياريتين بلغة بايثون ٣٫٩ أو أحدث، بيشتغلوا محلياً بدون مكتبات إضافية أو اتصال بالإنترنت.
+
+- [مقارنة المسودتين](references/check.md) بتنبهك إذا تغيّرت أرقام، وحدات معروفة، روابط، عبارات طلبت حمايتها أو حقول في ملف لينكدإن. التنبيه طلب مراجعة. وممكن بعض التغييرات تمرّ بدون تنبيه.
+- [وصف عيّنات الكاتب](references/voice.md) بيفحص طول الجمل التقريبي والأسئلة وكلمات متكررة من قائمة محدودة. ما بيعطي نسبة تطابق ولا بخمّن هوية الكاتب.
+
+ما في داعي تستخدم بايثون عشان تنقّح نص. إذا بتستعمل مساعد سحابي، النص اللي بتلصقه بيوصل لهذا المساعد. احذف أي بيانات خاصة قبل مشاركة عيّناتك. ما في ضمانات بخصوص أدوات كشف النصوص المولّدة.
+
+## التثبيت
+
+اسم المجلّد والأمر زي النسخة الأولى. استخدم نسخة وحدة في نفس الوقت. لو عندك نسخة قديمة، احتفظ بنسخة منها قبل التحديث.
+
+في تطبيق بيدعم رفع المهارات، استخدم حزمة الرفع اللي جواها مجلّد واحد اسمه بالشكل التالي.
+
+    human-ar/
+      SKILL.md
+      references/
+      scripts/
+      agents/
+      LICENSE
+
+إذا عندك نسخة من المستودع، بتقدر تجهّز ملف الرفع من المجلّد الرئيسي بهالأمر. اختَر اسم ملف جديد إذا في نسخة سابقة.
+
+    git archive --format=zip --prefix=human-ar/ -o ../human-ar-v2.zip HEAD SKILL.md references scripts agents LICENSE
+
+للتثبيت اليدوي، انسخ المجلّد داخل مجلّد المهارات بالمساعد اللي بتستخدمه. مسارات شائعة
+
+    ~/.claude/skills/human-ar/
+    ~/.codex/skills/human-ar/
+
+في محرّر محادثة ما بدعم المهارات، أرفق تعليمات التحرير والدليل المناسب واطلب تطبيقهم على نصك. تشغيل الفحوص البرمجية بيعتمد على توفر بيئة تنفيذ. الكتابة بالعربي ما بتحتاج تنزيل حزمة لينكدإن.
+
+## Developer checks
+
+Run from the repository root. Only the standard library is required.
+
+    python3 -B -m unittest discover -s tests -v
+    python3 -B scripts/check.py before.txt after.txt --json
+    python3 -B scripts/voice.py first.txt second.txt --draft post.txt
+
+The tests cover the local helpers. Review writing separately with the [sample prompts](tests/scenarios.md). A clean report cannot establish factual accuracy or dialect quality.
+
+MIT · Hamada.5am · فكرة البداية مستوحاة من [المهارة الإنجليزية](https://github.com/blader/humanizer). قواعد العربي والأمثلة وأدوات الفحص خاصة بهذا المشروع.
