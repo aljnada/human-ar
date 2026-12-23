@@ -1,6 +1,7 @@
 """Context-sensitive review hints. No external data and no prediction of truth."""
 
 import re
+from bisect import bisect_right
 from collections import Counter, defaultdict
 
 # Multiword currencies, symbols and periods can carry scope beyond the first unit.
@@ -81,18 +82,45 @@ def lock_hits(text, phrase):
     ]
 
 
+# Require an explicit recipient marker. A bare number earlier in a paragraph
+# must never replace the amount that follows a protected name.
+RECIPIENT = re.compile(
+    r"[ \t]+(?:(?:دينار|دنانير|درهم|دراهم|ريال|ريالات|دولار|دولارات|جنيه|يورو|ليرة)"
+    r"(?:اً?|ًا)?[ \t]+|(?:JOD|USD|SAR|AED|EUR|EGP|GBP|[$€£])[ \t]+)?"
+    r"(?:لـ*[ \t]*|(?:إلى|الى|لصالح)[ \t]+)",
+    re.IGNORECASE,
+)
+
+
 def associations(text, locks, number_re):
     # An explicitly locked name or handle followed by a value is a review anchor.
     # Only one nearby value within the same clause is assigned here.
     hits = [(pos, term) for term in locks for pos in lock_hits(text, term)]
-    hits.extend(
-        (m.start(), m.group())
-        for m in number_re.finditer(text)
-        if m.lastgroup == "tag" and m.group().startswith("@")
-    )
-    hits.sort()
+    amounts = []
+    for m in number_re.finditer(text):
+        if m.lastgroup == "number":
+            amounts.append(m)
+        elif m.lastgroup == "tag" and m.group().startswith("@"):
+            hits.append((m.start(), m.group()))
+        elif m.lastgroup == "email" and m.group().startswith("لـ@"):
+            # Attached Arabic preposition before a dotted handle looks like email.
+            # Keep general email protection intact. Only bind its recipient here.
+            hits.append((m.start() + 2, m.group()[2:]))
+    if not hits:
+        return Counter()
+    hits = sorted(set(hits))
+    ends = [m.end() for m in amounts]
     pairs = Counter()
     for i, (start, term) in enumerate(hits):
+        # Match amounts on the whole input so URL fragments are never money.
+        j = bisect_right(ends, start) - 1
+        if (
+            j >= 0
+            and start - ends[j] < 48
+            and RECIPIENT.fullmatch(text[ends[j] : start])
+        ):
+            pairs[term + " " + amounts[j].group()] += 1
+            continue
         begin = start + len(term)
         limit = min(begin + 85, hits[i + 1][0]) if i + 1 < len(hits) else begin + 85
         span = text[begin:limit]
